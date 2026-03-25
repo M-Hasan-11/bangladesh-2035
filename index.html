@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bangladesh 2035 — A National Strategy for Rapid Transformation</title>
+<meta name="description" content="A phased 10-year plan to transform Bangladesh into a diversified upper-middle-income economy by 2035.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root,[data-theme="dark"]{
+--green:#006a4e;--green-light:#00875f;--green-dark:#004d38;--green-glow:rgba(0,106,78,0.15);
+--red:#f42a41;--gold:#f2a900;--bg:#0a0f1a;--bg-alt:#0d1520;--bg-card:#111827;
+--text:#e2e8f0;--text-dim:#94a3b8;--text-bright:#f8fafc;--border:#1e293b;
+--shadow:rgba(0,0,0,0.3);--nav-bg:rgba(10,15,26,0.85);--nav-bg-scroll:rgba(10,15,26,0.95);
+--gradient-green:linear-gradient(135deg,#006a4e,#00a67e);--gradient-red:linear-gradient(135deg,#f42a41,#ff6b6b);
+--gradient-gold:linear-gradient(135deg,#f2a900,#ffd166);
+--gradient-hero:linear-gradient(160deg,#0a0f1a 0%,#0d2818 40%,#0a0f1a 100%);
+--chart-grid:rgba(255,255,255,0.06);--chart-text:#94a3b8;
+--search-bg:rgba(255,255,255,0.06);--search-border:rgba(255,255,255,0.1);
+--highlight-bg:rgba(242,169,0,0.25);--glass:rgba(17,24,39,0.6);--glass-border:rgba(255,255,255,0.08);
+}
+[data-theme="light"]{
+--green:#006a4e;--green-light:#008060;--green-dark:#004d38;--green-glow:rgba(0,106,78,0.08);
+--red:#dc2626;--gold:#d97706;--bg:#f8fafb;--bg-alt:#f1f5f9;--bg-card:#ffffff;
+--text:#334155;--text-dim:#64748b;--text-bright:#0f172a;--border:#e2e8f0;
+--shadow:rgba(0,0,0,0.08);--nav-bg:rgba(248,250,251,0.85);--nav-bg-scroll:rgba(248,250,251,0.95);
+--gradient-green:linear-gradient(135deg,#006a4e,#00a67e);--gradient-red:linear-gradient(135deg,#dc2626,#ef4444);
+--gradient-gold:linear-gradient(135deg,#d97706,#f59e0b);
+--gradient-hero:linear-gradient(160deg,#f0fdf4 0%,#ecfdf5 40%,#f8fafb 100%);
+--chart-grid:rgba(0,0,0,0.06);--chart-text:#64748b;
+--search-bg:rgba(0,0,0,0.04);--search-border:rgba(0,0,0,0.1);
+--highlight-bg:rgba(242,169,0,0.2);--glass:rgba(255,255,255,0.6);--glass-border:rgba(0,0,0,0.08);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;transition:background .4s,color .4s;cursor:none}
+
+/* Custom Cursor */
+.cursor{position:fixed;width:20px;height:20px;border:2px solid var(--green-light);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .15s,width .2s,height .2s,border-color .2s;transform:translate(-50%,-50%);mix-blend-mode:difference}
+.cursor-dot{position:fixed;width:6px;height:6px;background:var(--green-light);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:transform .08s}
+.cursor.hover{width:50px;height:50px;border-color:var(--gold)}
+@media(max-width:768px){.cursor,.cursor-dot{display:none}body{cursor:auto}}
+
+/* Loading Screen */
+.loader{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s,visibility .8s}
+.loader.hidden{opacity:0;visibility:hidden}
+.loader-ring{width:60px;height:60px;border:3px solid var(--border);border-top-color:var(--green-light);border-radius:50%;animation:spin 1s linear infinite}
+.loader-text{margin-top:1.5rem;font-size:.8rem;color:var(--text-dim);letter-spacing:.2em;text-transform:uppercase;animation:pulse 1.5s infinite}
+.loader-bar{width:200px;height:3px;background:var(--border);border-radius:3px;margin-top:1rem;overflow:hidden}
+.loader-fill{height:100%;background:var(--gradient-green);animation:loadBar 2s ease forwards}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes loadBar{0%{width:0}100%{width:100%}}
+
+/* Progress Bar */
+.progress-bar{position:fixed;top:0;left:0;height:3px;z-index:1001;background:var(--gradient-green);width:0%;transition:width .1s}
+
+/* 3D Floating Objects */
+.float-obj{position:fixed;pointer-events:none;z-index:1;opacity:.08;transition:opacity .5s}
+[data-theme="light"] .float-obj{opacity:.04}
+.float-obj-1{top:15%;right:8%;width:80px;height:80px;border:2px solid var(--green-light);border-radius:20%;animation:floatSpin1 20s linear infinite}
+.float-obj-2{top:45%;left:5%;width:60px;height:60px;border:2px solid var(--gold);border-radius:50%;animation:floatSpin2 15s linear infinite}
+.float-obj-3{top:70%;right:12%;width:50px;height:50px;border:2px solid var(--red);animation:floatSpin3 25s linear infinite}
+.float-obj-4{top:30%;left:15%;width:40px;height:40px;border:2px solid #818cf8;border-radius:30%;animation:floatSpin4 18s linear infinite}
+.float-obj-5{top:85%;left:10%;width:70px;height:70px;border:2px solid var(--green-light);border-radius:40%;animation:floatSpin1 22s linear infinite reverse}
+@keyframes floatSpin1{0%{transform:perspective(500px) rotateX(0) rotateY(0) translateY(0)}50%{transform:perspective(500px) rotateX(180deg) rotateY(90deg) translateY(-30px)}100%{transform:perspective(500px) rotateX(360deg) rotateY(180deg) translateY(0)}}
+@keyframes floatSpin2{0%{transform:perspective(400px) rotateZ(0) rotateX(0) translateY(0)}50%{transform:perspective(400px) rotateZ(180deg) rotateX(90deg) translateY(-20px)}100%{transform:perspective(400px) rotateZ(360deg) rotateX(0) translateY(0)}}
+@keyframes floatSpin3{0%{transform:perspective(600px) rotateY(0) rotateZ(0) translateY(0)}33%{transform:perspective(600px) rotateY(120deg) rotateZ(45deg) translateY(-25px)}66%{transform:perspective(600px) rotateY(240deg) rotateZ(-45deg) translateY(15px)}100%{transform:perspective(600px) rotateY(360deg) rotateZ(0) translateY(0)}}
+@keyframes floatSpin4{0%{transform:perspective(500px) rotateX(0) rotateZ(0) scale(1)}50%{transform:perspective(500px) rotateX(180deg) rotateZ(90deg) scale(1.2)}100%{transform:perspective(500px) rotateX(360deg) rotateZ(0) scale(1)}}
+
+/* Morphing Blobs */
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.15;pointer-events:none;z-index:0}
+[data-theme="light"] .blob{opacity:.08}
+.blob-1{width:500px;height:500px;background:var(--green);top:-100px;right:-100px;animation:blobMove1 20s ease-in-out infinite}
+.blob-2{width:400px;height:400px;background:var(--gold);bottom:-100px;left:-100px;animation:blobMove2 25s ease-in-out infinite}
+.blob-3{width:300px;height:300px;background:#818cf8;top:50%;left:50%;animation:blobMove3 18s ease-in-out infinite}
+@keyframes blobMove1{0%,100%{transform:translate(0,0) scale(1);border-radius:50%}25%{transform:translate(50px,30px) scale(1.1);border-radius:40% 60% 50% 50%}50%{transform:translate(-30px,60px) scale(.9);border-radius:60% 40% 60% 40%}75%{transform:translate(20px,-20px) scale(1.05);border-radius:50% 50% 40% 60%}}
+@keyframes blobMove2{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-40px,-30px) scale(1.15)}66%{transform:translate(30px,40px) scale(.85)}}
+@keyframes blobMove3{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-40%,-60%) scale(1.2)}}
+
+/* Navigation */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--nav-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all .3s}
+nav.scrolled{background:var(--nav-bg-scroll);box-shadow:0 4px 30px var(--shadow)}
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:.75rem 2rem}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:800;background:var(--gradient-green);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-logo span{-webkit-text-fill-color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.nav-links{display:flex;gap:.25rem;list-style:none}
+.nav-links a{color:var(--text-dim);text-decoration:none;font-size:.8rem;font-weight:500;padding:.5rem .75rem;border-radius:8px;transition:all .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text-bright);background:var(--search-bg)}
+.theme-toggle,.search-toggle{width:40px;height:40px;border-radius:10px;background:var(--search-bg);border:1px solid var(--search-border);color:var(--text-dim);cursor:none;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.theme-toggle:hover,.search-toggle:hover{background:var(--green-glow);color:var(--green-light);border-color:var(--green-light)}
+.theme-toggle{font-size:1.1rem}.search-toggle{font-size:1rem}
+.nav-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:none}
+
+/* Search Overlay */
+.search-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.6);backdrop-filter:blur(12px);display:none;align-items:flex-start;justify-content:center;padding-top:15vh}
+.search-overlay.open{display:flex;animation:fadeIn .2s}
+.search-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;width:90%;max-width:640px;box-shadow:0 20px 60px rgba(0,0,0,0.4);overflow:hidden}
+.search-input-wrap{display:flex;align-items:center;gap:.75rem;padding:1.25rem 1.5rem;border-bottom:1px solid var(--border)}
+.search-input-wrap svg{color:var(--text-dim);min-width:20px}
+.search-input{flex:1;background:none;border:none;outline:none;font-size:1.1rem;font-family:inherit;color:var(--text-bright);cursor:none}
+.search-input::placeholder{color:var(--text-dim)}
+.search-close{background:var(--search-bg);border:1px solid var(--search-border);color:var(--text-dim);font-size:.7rem;padding:.2rem .5rem;border-radius:6px;cursor:none;font-family:inherit}
+.search-results{max-height:50vh;overflow-y:auto;padding:.5rem}
+.search-result-item{padding:.75rem 1rem;border-radius:12px;cursor:none;transition:background .2s}
+.search-result-item:hover{background:var(--search-bg)}
+.search-result-item h4{font-size:.85rem;font-weight:600;color:var(--text-bright);margin-bottom:.15rem}
+.search-result-item p{font-size:.75rem;color:var(--text-dim);line-height:1.5}
+.search-result-item .hl{background:var(--highlight-bg);color:var(--gold);border-radius:2px;padding:0 2px}
+.search-empty{padding:2rem;text-align:center;color:var(--text-dim);font-size:.9rem}
+.search-hint{padding:.75rem 1.5rem;border-top:1px solid var(--border)}
+.search-hint span{font-size:.7rem;color:var(--text-dim)}
+.search-hint kbd{background:var(--search-bg);border:1px solid var(--search-border);padding:.1rem .4rem;border-radius:4px;font-size:.65rem;font-family:inherit;color:var(--text-dim)}
+
+/* Back to Top */
+.back-to-top{position:fixed;bottom:2rem;right:2rem;z-index:900;width:44px;height:44px;border-radius:12px;background:var(--gradient-green);color:white;border:none;cursor:none;font-size:1.2rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:all .3s;box-shadow:0 4px 20px rgba(0,106,78,0.3)}
+.back-to-top.visible{opacity:1;transform:translateY(0)}
+.back-to-top:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,106,78,0.4)}
+
+/* Scroll Animations */
+.scroll-zoom{opacity:0;transform:scale(0.85);filter:blur(8px);transition:all 1s cubic-bezier(0.16,1,0.3,1)}
+.scroll-zoom.visible{opacity:1;transform:scale(1);filter:blur(0)}
+.scroll-slide-left{opacity:0;transform:translateX(-80px);transition:all .8s cubic-bezier(0.16,1,0.3,1)}
+.scroll-slide-left.visible{opacity:1;transform:translateX(0)}
+.scroll-slide-right{opacity:0;transform:translateX(80px);transition:all .8s cubic-bezier(0.16,1,0.3,1)}
+.scroll-slide-right.visible{opacity:1;transform:translateX(0)}
+.scroll-fade-up{opacity:0;transform:translateY(60px);transition:all .8s cubic-bezier(0.16,1,0.3,1)}
+.scroll-fade-up.visible{opacity:1;transform:translateY(0)}
+.scroll-rotate-in{opacity:0;transform:perspective(800px) rotateY(15deg) scale(0.9);transition:all 1s cubic-bezier(0.16,1,0.3,1)}
+.scroll-rotate-in.visible{opacity:1;transform:perspective(800px) rotateY(0) scale(1)}
+
+/* Stagger children */
+.stagger-children .scroll-fade-up:nth-child(1){transition-delay:.05s}
+.stagger-children .scroll-fade-up:nth-child(2){transition-delay:.1s}
+.stagger-children .scroll-fade-up:nth-child(3){transition-delay:.15s}
+.stagger-children .scroll-fade-up:nth-child(4){transition-delay:.2s}
+.stagger-children .scroll-fade-up:nth-child(5){transition-delay:.25s}
+.stagger-children .scroll-fade-up:nth-child(6){transition-delay:.3s}
+.stagger-children .scroll-fade-up:nth-child(7){transition-delay:.35s}
+.stagger-children .scroll-fade-up:nth-child(8){transition-delay:.4s}
+
+/* Word Reveal Animation */
+.word-reveal .word{display:inline-block;opacity:0;transform:translateY(20px);transition:all .5s cubic-bezier(0.16,1,0.3,1)}
+.word-reveal.visible .word{opacity:1;transform:translateY(0)}
+
+/* Tilt Card */
+.tilt-card{transition:transform .4s cubic-bezier(0.03,0.98,0.52,0.99);transform-style:preserve-3d}
+.tilt-card .tilt-inner{transform:translateZ(20px)}
+
+/* Glassmorphism */
+.glass{background:var(--glass)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border)!important}
+
+/* Parallax Layer */
+.parallax-wrap{position:relative;overflow:hidden}
+.parallax-bg{position:absolute;inset:-20%;transition:transform .1s linear;will-change:transform}
+
+/* ── HERO ── */
+.hero{min-height:100vh;background:var(--gradient-hero);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:6rem 2rem 4rem}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,var(--green-glow) 0%,transparent 60%),radial-gradient(ellipse at 70% 30%,rgba(242,169,0,0.06) 0%,transparent 50%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--chart-grid) 1px,transparent 1px),linear-gradient(90deg,var(--chart-grid) 1px,transparent 1px);background-size:60px 60px}
+#globe-container{position:absolute;right:-5%;top:50%;transform:translateY(-50%);width:600px;height:600px;opacity:.3}
+[data-theme="light"] #globe-container{opacity:.15}
+.hero-content{position:relative;z-index:2;max-width:900px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--green-glow);border:1px solid rgba(0,106,78,0.3);padding:.4rem 1rem;border-radius:100px;font-size:.75rem;font-weight:600;color:var(--green-light);text-transform:uppercase;letter-spacing:.1em;margin-bottom:2rem;animation:fadeInDown .8s ease}
+.hero-badge::before{content:'';width:8px;height:8px;background:var(--green-light);border-radius:50%;animation:pulse 2s infinite}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.1;margin-bottom:1.5rem;color:var(--text-bright)}
+.hero h1 .highlight{background:var(--gradient-green);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero h1 .year{background:var(--gradient-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.15rem;color:var(--text-dim);max-width:700px;margin:0 auto 3rem;line-height:1.8}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.stat-card{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:16px;padding:1.5rem 1rem;transition:all .3s}
+.stat-card:hover{background:rgba(0,106,78,0.12);border-color:rgba(0,106,78,0.3);transform:translateY(-4px) scale(1.02)}
+.stat-number{font-size:2.2rem;font-weight:800;background:var(--gradient-green);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block}
+.stat-card:nth-child(2) .stat-number{background:var(--gradient-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-card:nth-child(3) .stat-number{background:var(--gradient-red);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-card:nth-child(4) .stat-number{background:linear-gradient(135deg,#818cf8,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:.75rem;color:var(--text-dim);font-weight:500;margin-top:.25rem;text-transform:uppercase;letter-spacing:.05em}
+.hero-cta{margin-top:2.5rem}
+.hero-cta a{display:inline-flex;align-items:center;gap:.5rem;background:var(--gradient-green);color:white;text-decoration:none;padding:.85rem 2rem;border-radius:12px;font-weight:600;font-size:.95rem;transition:all .3s;box-shadow:0 4px 20px rgba(0,106,78,0.3);position:relative;overflow:hidden}
+.hero-cta a::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transform:translateX(-100%);transition:transform .6s}
+.hero-cta a:hover::after{transform:translateX(100%)}
+.hero-cta a:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,106,78,0.4)}
+
+/* ── SECTIONS ── */
+section{padding:6rem 2rem;position:relative;transition:background .4s;overflow:hidden}
+.container{max-width:1200px;margin:0 auto;position:relative;z-index:2}
+.section-label{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--green-light);margin-bottom:1rem}
+.section-label::before{content:'';width:24px;height:2px;background:var(--green-light)}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;color:var(--text-bright);margin-bottom:1rem;line-height:1.2}
+.section-desc{color:var(--text-dim);font-size:1.05rem;max-width:700px;margin-bottom:3rem}
+
+/* ── Bangladesh Map Section ── */
+.map-section{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-alt) 100%);padding:8rem 2rem}
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.map-container{position:relative}
+.map-container svg{width:100%;max-width:400px;margin:0 auto;display:block;filter:drop-shadow(0 0 30px rgba(0,106,78,0.3))}
+.map-container svg path{fill:var(--green);opacity:.7;stroke:var(--green-light);stroke-width:.5;transition:all .3s}
+.map-container svg path:hover{opacity:1;fill:var(--green-light)}
+.map-glow{position:absolute;top:50%;left:50%;width:300px;height:300px;background:radial-gradient(circle,rgba(0,106,78,0.3) 0%,transparent 70%);transform:translate(-50%,-50%);animation:pulseGlow 3s ease-in-out infinite;pointer-events:none}
+@keyframes pulseGlow{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.5}50%{transform:translate(-50%,-50%) scale(1.15);opacity:.8}}
+.map-stats{display:grid;gap:1.5rem}
+.map-stat{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:16px;padding:1.5rem;transition:all .3s}
+.map-stat:hover{transform:translateX(8px);border-color:rgba(0,106,78,0.3)}
+.map-stat h4{font-size:.8rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem}
+.map-stat .map-stat-val{font-size:1.8rem;font-weight:800;background:var(--gradient-green);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.map-stat p{font-size:.8rem;color:var(--text-dim);margin-top:.25rem}
+
+/* ── Economy ── */
+.economy{background:linear-gradient(180deg,var(--bg-alt) 0%,var(--bg) 100%)}
+.economy-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.economy-text p{color:var(--text-dim);margin-bottom:1.25rem;font-size:.95rem}
+.economy-text strong{color:var(--text-bright)}
+.economy-indicators{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.indicator{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;transition:all .3s}
+.indicator:hover{border-color:rgba(0,106,78,0.3);transform:translateY(-2px)}
+.indicator-icon{font-size:1.5rem;margin-bottom:.5rem}
+.indicator-value{font-size:1.4rem;font-weight:800;color:var(--text-bright)}
+.indicator-label{font-size:.7rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-top:.15rem}
+.indicator-bar{height:4px;background:var(--border);border-radius:4px;margin-top:.75rem;overflow:hidden}
+.indicator-fill{height:100%;border-radius:4px;transition:width 1.5s ease;width:0}
+.indicator-fill.green{background:var(--gradient-green)}.indicator-fill.red{background:var(--gradient-red)}.indicator-fill.gold{background:var(--gradient-gold)}.indicator-fill.purple{background:linear-gradient(135deg,#818cf8,#c084fc)}
+
+/* ── Charts ── */
+.charts{background:var(--bg)}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.chart-card{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:2rem;transition:all .3s}
+.chart-card:hover{border-color:rgba(0,106,78,0.2)}
+.chart-card h3{font-size:1rem;font-weight:700;color:var(--text-bright);margin-bottom:1.5rem}
+.chart-card svg{width:100%;height:auto}
+.chart-legend{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem}
+.chart-legend-item{display:flex;align-items:center;gap:.4rem;font-size:.7rem;color:var(--text-dim)}
+.chart-legend-dot{width:10px;height:10px;border-radius:3px}
+.bar-label{font-size:10px;fill:var(--chart-text);font-family:'Inter',sans-serif}
+.bar-value{font-size:9px;fill:var(--text-bright);font-family:'Inter',sans-serif;font-weight:600}
+.chart-axis{stroke:var(--chart-grid)}.chart-grid-line{stroke:var(--chart-grid);stroke-dasharray:4,4}
+.chart-axis-label{font-size:9px;fill:var(--chart-text);font-family:'Inter',sans-serif}
+.donut-center-text{font-family:'Inter',sans-serif;fill:var(--text-bright)}
+
+/* ── Bottlenecks ── */
+.bottlenecks{background:var(--bg-alt)}
+.bottleneck-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.bottleneck-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;transition:all .3s;position:relative;overflow:hidden}
+.bottleneck-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient-red);opacity:0;transition:opacity .3s}
+.bottleneck-card:hover{border-color:rgba(244,42,65,0.3);transform:translateY(-4px)}.bottleneck-card:hover::before{opacity:1}
+.bottleneck-num{font-size:2.5rem;font-weight:900;background:linear-gradient(135deg,rgba(244,42,65,0.25),rgba(244,42,65,0.05));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:.75rem}
+.bottleneck-card h3{font-size:1rem;font-weight:700;color:var(--text-bright);margin-bottom:.5rem}
+.bottleneck-card p{font-size:.85rem;color:var(--text-dim);line-height:1.6}
+.bottleneck-stat{display:inline-flex;align-items:center;gap:.35rem;background:rgba(244,42,65,0.1);color:var(--red);padding:.25rem .6rem;border-radius:6px;font-size:.7rem;font-weight:700;margin-top:.75rem}
+
+/* ── Comparators ── */
+.comparators{background:linear-gradient(180deg,var(--bg-alt) 0%,var(--bg) 100%)}
+.comparator-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.25rem}
+.comp-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;transition:all .4s cubic-bezier(0.03,0.98,0.52,0.99)}
+.comp-card:hover{border-color:rgba(242,169,0,0.3);transform:translateY(-4px)}
+.comp-card-header{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.comp-flag{font-size:2rem}.comp-card-header h3{font-size:1.05rem;font-weight:700;color:var(--text-bright)}
+.comp-card-header span{display:block;font-size:.7rem;color:var(--text-dim);font-weight:400}
+.comp-card p{font-size:.85rem;color:var(--text-dim);line-height:1.6}
+.comp-lesson{margin-top:1rem;padding:.75rem 1rem;background:rgba(242,169,0,0.08);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;font-size:.8rem;color:var(--gold);font-weight:500}
+
+/* ── Pillars ── */
+.pillars{background:var(--bg)}
+.pillar-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.pillar-tab{padding:.5rem 1rem;border-radius:10px;font-size:.8rem;font-weight:600;background:var(--search-bg);border:1px solid var(--border);color:var(--text-dim);cursor:none;transition:all .3s}
+.pillar-tab:hover{background:rgba(0,106,78,0.08);color:var(--text)}
+.pillar-tab.active{background:var(--gradient-green);color:white;border-color:transparent;box-shadow:0 4px 15px rgba(0,106,78,0.3)}
+.pillar-content{display:none;animation:fadeIn .5s}.pillar-content.active{display:block}
+.pillar-header{display:flex;align-items:flex-start;gap:1.5rem;margin-bottom:2rem}
+.pillar-icon{width:56px;height:56px;min-width:56px;background:var(--gradient-green);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.pillar-header h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:800;color:var(--text-bright);margin-bottom:.25rem}
+.pillar-header p{color:var(--text-dim);font-size:.9rem}
+.pillar-body{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.pillar-text{color:var(--text-dim);font-size:.9rem;line-height:1.8}.pillar-text p{margin-bottom:1rem}.pillar-text strong{color:var(--text-bright)}
+.pillar-targets h4{font-size:.9rem;font-weight:700;color:var(--text-bright);margin-bottom:1rem}
+.target-item{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 0;border-bottom:1px solid var(--chart-grid)}
+.target-check{width:20px;height:20px;min-width:20px;background:rgba(0,106,78,0.15);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--green-light);font-size:.7rem;margin-top:2px}
+.target-item span{font-size:.85rem;color:var(--text-dim)}
+
+/* ── Technology ── */
+.technology{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-alt) 100%)}
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.tech-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;transition:all .4s cubic-bezier(0.03,0.98,0.52,0.99)}
+.tech-card:hover{border-color:rgba(129,140,248,0.3);transform:translateY(-4px)}
+.tech-icon{width:44px;height:44px;background:linear-gradient(135deg,rgba(129,140,248,0.2),rgba(192,132,252,0.2));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1rem}
+.tech-card h3{font-size:.95rem;font-weight:700;color:var(--text-bright);margin-bottom:.5rem}
+.tech-card p{font-size:.85rem;color:var(--text-dim);line-height:1.6}
+
+/* ── Financing ── */
+.financing{background:var(--bg-alt)}
+.finance-channels{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem}
+.finance-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;transition:all .3s}
+.finance-card:hover{border-color:rgba(242,169,0,0.3);transform:translateY(-4px)}
+.finance-amount{font-size:1.8rem;font-weight:800;background:var(--gradient-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.25rem}
+.finance-card h3{font-size:.95rem;font-weight:700;color:var(--text-bright);margin-bottom:.5rem}
+.finance-card p{font-size:.85rem;color:var(--text-dim);line-height:1.6}
+
+/* ── Timeline ── */
+.timeline-section{background:linear-gradient(180deg,var(--bg-alt) 0%,var(--bg) 100%)}
+.timeline{position:relative;max-width:900px;margin:0 auto}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--green),var(--gold),var(--green-light));transform:translateX(-50%)}
+.timeline-item{display:flex;gap:2rem;margin-bottom:3rem;position:relative}
+.timeline-item:nth-child(odd){flex-direction:row}.timeline-item:nth-child(even){flex-direction:row-reverse}
+.timeline-item:nth-child(odd) .tl-content{text-align:right}
+.timeline-dot{width:16px;height:16px;min-width:16px;background:var(--green);border:3px solid var(--bg);border-radius:50%;position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:2;box-shadow:0 0 20px rgba(0,106,78,0.5);animation:dotPulse 2s infinite}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 10px rgba(0,106,78,0.3)}50%{box-shadow:0 0 25px rgba(0,106,78,0.6)}}
+.timeline-item:nth-child(2) .timeline-dot{background:var(--gold);box-shadow:0 0 20px rgba(242,169,0,0.5)}
+.timeline-item:nth-child(3) .timeline-dot{background:var(--green-light);box-shadow:0 0 20px rgba(0,135,95,0.5)}
+.tl-content{flex:1}.tl-spacer{flex:1}
+.tl-phase{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--green-light);margin-bottom:.25rem}
+.timeline-item:nth-child(2) .tl-phase{color:var(--gold)}.timeline-item:nth-child(3) .tl-phase{color:var(--green-light)}
+.tl-content h3{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:800;color:var(--text-bright);margin-bottom:.5rem}
+.tl-content p{font-size:.85rem;color:var(--text-dim);line-height:1.7;margin-bottom:.75rem}
+.tl-targets{display:flex;flex-wrap:wrap;gap:.5rem}
+.timeline-item:nth-child(odd) .tl-targets{justify-content:flex-end}
+.tl-tag{display:inline-flex;align-items:center;gap:.3rem;background:rgba(0,106,78,0.1);border:1px solid rgba(0,106,78,0.2);padding:.25rem .6rem;border-radius:6px;font-size:.7rem;font-weight:600;color:var(--green-light)}
+.timeline-item:nth-child(2) .tl-tag{background:rgba(242,169,0,0.1);border-color:rgba(242,169,0,0.2);color:var(--gold)}
+.timeline-item:nth-child(3) .tl-tag{background:rgba(0,212,160,0.1);border-color:rgba(0,212,160,0.2);color:var(--green-light)}
+
+/* ── Risks ── */
+.risks{background:var(--bg)}
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.25rem}
+.risk-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;transition:all .3s}
+.risk-card:hover{border-color:rgba(244,42,65,0.2);transform:translateY(-2px)}
+.risk-card h3{font-size:.95rem;font-weight:700;color:var(--text-bright);margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+.risk-card h3 .risk-icon{color:var(--red)}
+.risk-card p{font-size:.85rem;color:var(--text-dim);line-height:1.6;margin-bottom:.75rem}
+.risk-mitigation{padding:.75rem 1rem;background:rgba(0,106,78,0.08);border-left:3px solid var(--green-light);border-radius:0 8px 8px 0;font-size:.8rem;color:var(--green-light)}
+.risk-mitigation strong{color:var(--green-light)}
+
+/* ── Conclusion ── */
+.conclusion{background:var(--gradient-hero);text-align:center;padding:8rem 2rem;position:relative}
+.conclusion::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,var(--green-glow) 0%,transparent 60%)}
+.conclusion .container{position:relative;z-index:2}
+.conclusion-quote{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2.25rem);font-weight:700;color:var(--text-bright);max-width:800px;margin:0 auto 2rem;line-height:1.4}
+.conclusion p{color:var(--text-dim);font-size:1rem;max-width:650px;margin:0 auto 2.5rem;line-height:1.8}
+.target-grid-final{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;max-width:900px;margin:3rem auto 0}
+.final-target{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:12px;padding:1.25rem 1rem;transition:all .3s}
+.final-target:hover{transform:scale(1.05);border-color:rgba(0,106,78,0.3)}
+.final-target .ft-val{font-size:1.5rem;font-weight:800;background:var(--gradient-green);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.final-target .ft-label{font-size:.7rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-top:.15rem}
+
+footer{padding:2rem;text-align:center;border-top:1px solid var(--border);font-size:.75rem;color:var(--text-dim);background:var(--bg)}
+
+/* Animations */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* Print */
+@media print{
+*,*::before,*::after{animation:none!important;transition:none!important}
+nav,.back-to-top,.progress-bar,.search-overlay,.hero-grid,.hero-cta,.theme-toggle,.search-toggle,.nav-toggle,.float-obj,.blob,.cursor,.cursor-dot,#globe-container,#particles,.map-glow,.loader{display:none!important}
+body{background:white!important;color:#1a1a1a!important;font-size:11pt;cursor:auto}
+.hero{min-height:auto!important;padding:2rem!important;background:white!important}
+.hero::before{display:none}section{padding:1.5rem 0!important;background:white!important;page-break-inside:avoid;overflow:visible}
+.scroll-zoom,.scroll-slide-left,.scroll-slide-right,.scroll-fade-up,.scroll-rotate-in{opacity:1!important;transform:none!important;filter:none!important}
+.stat-number,.finance-amount,.final-target .ft-val,.map-stat .map-stat-val{-webkit-text-fill-color:#006a4e!important}
+.bottleneck-num{-webkit-text-fill-color:#c9212d!important}
+.stat-card,.indicator,.bottleneck-card,.comp-card,.tech-card,.finance-card,.risk-card,.final-target,.chart-card,.map-stat{background:white!important;border:1px solid #ddd!important;box-shadow:none!important;transform:none!important;break-inside:avoid;backdrop-filter:none}
+.pillar-tabs{display:none!important}.pillar-content{display:block!important;margin-bottom:2rem;page-break-inside:avoid}
+.section-title,.section-label{color:#006a4e!important}.section-label::before{background:#006a4e!important}
+h3,h4,.indicator-value,.tl-content h3,.conclusion-quote{color:#1a1a1a!important;-webkit-text-fill-color:#1a1a1a!important}
+p,span,.pillar-text,.economy-text p,.target-item span{color:#444!important}
+.comp-lesson,.risk-mitigation{background:#f0f7f4!important;color:#006a4e!important}
+footer{background:white!important;border-top:1px solid #ddd!important}
+}
+
+/* Responsive */
+@media(max-width:900px){
+.hero-stats{grid-template-columns:repeat(2,1fr)}
+.economy-grid,.pillar-body,.charts-grid,.map-grid{grid-template-columns:1fr}
+.timeline::before{left:20px}
+.timeline-item,.timeline-item:nth-child(even){flex-direction:column;padding-left:50px}
+.timeline-item:nth-child(odd) .tl-content{text-align:left}
+.timeline-item:nth-child(odd) .tl-targets{justify-content:flex-start}
+.timeline-dot{left:20px}.tl-spacer{display:none}
+#globe-container{display:none}
+}
+@media(max-width:768px){
+.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--nav-bg-scroll);flex-direction:column;padding:1rem;border-top:1px solid var(--border);backdrop-filter:blur(20px)}
+.nav-links.open{display:flex}.nav-toggle{display:block}
+.pillar-tabs{gap:.35rem}.pillar-tab{font-size:.7rem;padding:.4rem .7rem}
+}
+@media(max-width:480px){
+.hero-stats{grid-template-columns:1fr 1fr;gap:.75rem}
+section{padding:4rem 1.25rem}.stat-number{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div class="loader" id="loader">
+    <div class="loader-ring"></div>
+    <div class="loader-text">Bangladesh 2035</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- 3D Floating Objects -->
+<div class="float-obj float-obj-1"></div>
+<div class="float-obj float-obj-2"></div>
+<div class="float-obj float-obj-3"></div>
+<div class="float-obj float-obj-4"></div>
+<div class="float-obj float-obj-5"></div>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Search -->
+<div class="search-overlay" id="searchOverlay">
+<div class="search-box">
+<div class="search-input-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" class="search-input" id="searchInput" placeholder="Search strategy document..." autocomplete="off"><button class="search-close" id="searchCloseBtn">ESC</button></div>
+<div class="search-results" id="searchResults"></div>
+<div class="search-hint"><span><kbd>Ctrl</kbd>+<kbd>K</kbd> Search &middot; <kbd>Esc</kbd> Close</span></div>
+</div></div>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">&#8593;</button>
+
+<!-- Nav -->
+<nav id="navbar"><div class="nav-inner">
+<div class="nav-logo">BD<span>2035</span></div>
+<ul class="nav-links" id="navLinks">
+<li><a href="#map">Map</a></li><li><a href="#economy">Economy</a></li><li><a href="#charts">Charts</a></li><li><a href="#bottlenecks">Bottlenecks</a></li><li><a href="#comparators">Models</a></li><li><a href="#pillars">8 Pillars</a></li><li><a href="#technology">Tech</a></li><li><a href="#financing">Finance</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#risks">Risks</a></li>
+</ul>
+<div class="nav-right">
+<button class="search-toggle" id="searchToggleBtn" aria-label="Search" title="Ctrl+K"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span id="themeIcon">&#9788;</span></button>
+<button class="nav-toggle" id="navToggleBtn" aria-label="Menu">&#9776;</button>
+</div></div></nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+<div class="hero-grid"></div>
+<div class="blob blob-1"></div><div class="blob blob-2"></div>
+<div id="globe-container"></div>
+<div class="hero-content">
+<div class="hero-badge">National Strategy Document</div>
+<h1 class="word-reveal"><span class="word highlight">Bangladesh</span> <span class="word year">2035</span><br><span class="word">A</span> <span class="word">Strategy</span> <span class="word">for</span> <span class="word">Rapid</span> <span class="word">Transformation</span></h1>
+<p class="hero-sub scroll-fade-up">A phased 10-year plan drawing on proven playbooks of South Korea, Singapore, Vietnam, Rwanda, China, and the UAE to transform Bangladesh into a diversified upper-middle-income economy.</p>
+<div class="hero-stats">
+<div class="stat-card tilt-card"><span class="stat-number" data-target="460" data-prefix="$" data-suffix="B">$0</span><div class="stat-label">GDP (2025)</div></div>
+<div class="stat-card tilt-card"><span class="stat-number" data-target="176" data-suffix="M">0</span><div class="stat-label">Population</div></div>
+<div class="stat-card tilt-card"><span class="stat-number" data-target="26">0</span><div class="stat-label">Median Age</div></div>
+<div class="stat-card tilt-card"><span class="stat-number" data-target="35" data-suffix="th">0</span><div class="stat-label">Largest Economy</div></div>
+</div>
+<div class="hero-cta scroll-fade-up"><a href="#pillars">Explore the 8 Pillars &#8595;</a></div>
+</div>
+</section>
+
+<!-- Bangladesh Map -->
+<section class="map-section" id="map">
+<div class="container">
+<div class="section-label scroll-fade-up">The Nation</div>
+<div class="section-title scroll-fade-up">Bangladesh at a Glance</div>
+<div class="map-grid">
+<div class="map-container scroll-zoom">
+<div class="map-glow"></div>
+<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+<!-- Simplified Bangladesh map shape -->
+<path d="M200,30 C220,30 260,50 280,70 C300,90 310,110 315,135 C320,160 330,180 340,195 C350,210 355,225 350,245 C345,265 340,275 330,290 C320,305 310,315 305,330 C300,345 290,360 280,375 C270,390 255,400 240,410 C225,420 210,425 200,430 C190,435 175,440 160,445 C145,450 130,448 120,440 C110,432 100,420 95,405 C90,390 85,370 80,355 C75,340 70,325 68,310 C66,295 65,280 70,260 C75,240 80,225 85,210 C90,195 95,180 100,165 C105,150 115,130 130,110 C145,90 160,70 175,50 C185,38 195,30 200,30Z" />
+<!-- Division markers -->
+<circle cx="230" cy="200" r="5" fill="var(--gold)" opacity=".9"><animate attributeName="r" values="3;6;3" dur="2s" repeatCount="indefinite"/></circle>
+<text x="242" y="204" fill="var(--gold)" font-size="10" font-family="Inter" font-weight="600">Dhaka</text>
+<circle cx="290" cy="290" r="4" fill="#00d4a0" opacity=".8"><animate attributeName="r" values="2;5;2" dur="2.5s" repeatCount="indefinite"/></circle>
+<text x="300" y="294" fill="#00d4a0" font-size="9" font-family="Inter">Chittagong</text>
+<circle cx="150" cy="150" r="4" fill="#818cf8" opacity=".8"><animate attributeName="r" values="2;5;2" dur="3s" repeatCount="indefinite"/></circle>
+<text x="105" y="154" fill="#818cf8" font-size="9" font-family="Inter">Rajshahi</text>
+<circle cx="180" cy="350" r="4" fill="#c084fc" opacity=".8"><animate attributeName="r" values="2;5;2" dur="2.8s" repeatCount="indefinite"/></circle>
+<text x="130" y="354" fill="#c084fc" font-size="9" font-family="Inter">Khulna</text>
+<circle cx="200" cy="100" r="4" fill="#ff6b6b" opacity=".8"><animate attributeName="r" values="2;5;2" dur="2.2s" repeatCount="indefinite"/></circle>
+<text x="210" y="104" fill="#ff6b6b" font-size="9" font-family="Inter">Sylhet</text>
+<!-- Bay of Bengal -->
+<text x="200" y="475" fill="var(--text-dim)" font-size="11" font-family="Playfair Display" text-anchor="middle" opacity=".5">Bay of Bengal</text>
+</svg>
+</div>
+<div class="map-stats stagger-children">
+<div class="map-stat scroll-fade-up"><h4>Territory</h4><div class="map-stat-val">147,570 km&sup2;</div><p>One of the most densely populated nations on Earth</p></div>
+<div class="map-stat scroll-fade-up"><h4>Coastline</h4><div class="map-stat-val">710 km</div><p>Strategic position between South &amp; Southeast Asia</p></div>
+<div class="map-stat scroll-fade-up"><h4>Exclusive Economic Zone</h4><div class="map-stat-val">118,813 km&sup2;</div><p>Untapped blue economy potential in the Bay of Bengal</p></div>
+<div class="map-stat scroll-fade-up"><h4>Population Density</h4><div class="map-stat-val">1,265/km&sup2;</div><p>8th most populous country globally with 176 million people</p></div>
+</div>
+</div></div>
+</section>
+
+<!-- Economy -->
+<section class="economy" id="economy"><div class="container">
+<div class="section-label scroll-fade-up">Current State</div>
+<div class="section-title scroll-fade-up">The Economy Today</div>
+<div class="section-desc scroll-fade-up">Strong base, fragile structure &mdash; $460 billion with deep structural vulnerabilities.</div>
+<div class="economy-grid">
+<div class="economy-text scroll-slide-left">
+<p>Bangladesh's GDP reached <strong>$460 billion in FY2025</strong>, the 35th-largest economy globally. Per capita: <strong>$2,700 nominal</strong> ($8,500&ndash;9,600 PPP).</p>
+<p>Growth decelerated from <strong>6&ndash;7%</strong> to <strong>3.5&ndash;4.0%</strong> following the July 2024 political transition, 10% inflation, and US tariff shocks.</p>
+<p>The garment sector: <strong>$36B exports</strong> &mdash; 80%+ of merchandise &mdash; employing 4M workers but creating single-industry dependency.</p>
+<p>Positives: reserves <strong>$32B</strong>, debt-to-GDP <strong>38&ndash;40%</strong>, and Padma Bridge, Dhaka Metro, Rooppur Nuclear underway.</p>
+</div>
+<div class="economy-indicators stagger-children">
+<div class="indicator scroll-fade-up tilt-card"><div class="indicator-icon">&#128176;</div><div class="indicator-value">$2,700</div><div class="indicator-label">GDP Per Capita</div><div class="indicator-bar"><div class="indicator-fill green" data-width="35"></div></div></div>
+<div class="indicator scroll-fade-up tilt-card"><div class="indicator-icon">&#128200;</div><div class="indicator-value">6.7%</div><div class="indicator-label">Tax-to-GDP</div><div class="indicator-bar"><div class="indicator-fill red" data-width="22"></div></div></div>
+<div class="indicator scroll-fade-up tilt-card"><div class="indicator-icon">&#127981;</div><div class="indicator-value">80%+</div><div class="indicator-label">Garment Exports</div><div class="indicator-bar"><div class="indicator-fill gold" data-width="82"></div></div></div>
+<div class="indicator scroll-fade-up tilt-card"><div class="indicator-icon">&#127760;</div><div class="indicator-value">130th</div><div class="indicator-label">HDI Ranking</div><div class="indicator-bar"><div class="indicator-fill purple" data-width="45"></div></div></div>
+<div class="indicator scroll-fade-up tilt-card"><div class="indicator-icon">&#128178;</div><div class="indicator-value">$30.3B</div><div class="indicator-label">Remittances</div><div class="indicator-bar"><div class="indicator-fill green" data-width="65"></div></div></div>
+<div class="indicator scroll-fade-up tilt-card"><div class="indicator-icon">&#9889;</div><div class="indicator-value">600 kWh</div><div class="indicator-label">Electricity/Capita</div><div class="indicator-bar"><div class="indicator-fill red" data-width="15"></div></div></div>
+<div class="indicator scroll-fade-up tilt-card"><div class="indicator-icon">&#128187;</div><div class="indicator-value">$725M</div><div class="indicator-label">IT Exports</div><div class="indicator-bar"><div class="indicator-fill purple" data-width="12"></div></div></div>
+<div class="indicator scroll-fade-up tilt-card"><div class="indicator-icon">&#127757;</div><div class="indicator-value">0.37%</div><div class="indicator-label">FDI/GDP</div><div class="indicator-bar"><div class="indicator-fill red" data-width="8"></div></div></div>
+</div></div></div></section>
+
+<!-- Charts -->
+<section class="charts" id="charts"><div class="container">
+<div class="section-label scroll-fade-up">Data Visualizations</div>
+<div class="section-title scroll-fade-up">The Numbers That Define the Challenge</div>
+<div class="section-desc scroll-fade-up">Interactive charts showing Bangladesh's position and transformation targets.</div>
+<div class="charts-grid">
+<div class="chart-card scroll-rotate-in">
+<h3>GDP Projection (Billions USD)</h3>
+<svg viewBox="0 0 460 260"><line x1="50" y1="20" x2="50" y2="220" class="chart-axis"/><line x1="50" y1="220" x2="440" y2="220" class="chart-axis"/><line x1="50" y1="170" x2="440" y2="170" class="chart-grid-line"/><line x1="50" y1="120" x2="440" y2="120" class="chart-grid-line"/><line x1="50" y1="70" x2="440" y2="70" class="chart-grid-line"/><line x1="50" y1="20" x2="440" y2="20" class="chart-grid-line"/><text x="45" y="223" text-anchor="end" class="chart-axis-label">$0</text><text x="45" y="173" text-anchor="end" class="chart-axis-label">$200B</text><text x="45" y="123" text-anchor="end" class="chart-axis-label">$400B</text><text x="45" y="73" text-anchor="end" class="chart-axis-label">$600B</text><text x="45" y="23" text-anchor="end" class="chart-axis-label">$800B</text><defs><linearGradient id="aG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#006a4e" stop-opacity=".3"/><stop offset="100%" stop-color="#006a4e" stop-opacity=".02"/></linearGradient></defs><path d="M90,175 L168,165 L245,145 L323,110 L400,45 L400,220 L90,220 Z" fill="url(#aG)"><animate attributeName="opacity" from="0" to="1" dur="1.5s" fill="freeze"/></path><polyline points="90,175 168,165 245,145 323,110 400,45" fill="none" stroke="#00a67e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="stroke-dasharray" from="0,1000" to="1000,0" dur="2s" fill="freeze"/></polyline><circle cx="90" cy="175" r="5" fill="#006a4e" stroke="white" stroke-width="2"/><circle cx="168" cy="165" r="5" fill="#006a4e" stroke="white" stroke-width="2"/><circle cx="245" cy="145" r="5" fill="#006a4e" stroke="white" stroke-width="2"/><circle cx="323" cy="110" r="5" fill="#00a67e" stroke="white" stroke-width="2"/><circle cx="400" cy="45" r="5" fill="#00d4a0" stroke="white" stroke-width="2"/><text x="90" y="240" text-anchor="middle" class="chart-axis-label">2025</text><text x="168" y="240" text-anchor="middle" class="chart-axis-label">2027</text><text x="245" y="240" text-anchor="middle" class="chart-axis-label">2029</text><text x="323" y="240" text-anchor="middle" class="chart-axis-label">2031</text><text x="400" y="240" text-anchor="middle" class="chart-axis-label">2035</text><text x="90" y="168" text-anchor="middle" class="bar-value" fill="#00d4a0">$460B</text><text x="168" y="158" text-anchor="middle" class="bar-value" fill="#00d4a0">$490B</text><text x="245" y="138" text-anchor="middle" class="bar-value" fill="#00d4a0">$550B</text><text x="323" y="103" text-anchor="middle" class="bar-value" fill="#00d4a0">$650B</text><text x="400" y="38" text-anchor="middle" class="bar-value" fill="#00d4a0">$800B</text></svg></div>
+<div class="chart-card scroll-rotate-in">
+<h3>FDI &mdash; Bangladesh vs Peers ($B)</h3>
+<svg viewBox="0 0 460 260"><line x1="100" y1="20" x2="100" y2="220" class="chart-axis"/><line x1="100" y1="220" x2="440" y2="220" class="chart-axis"/><g class="bar-group"><rect x="110" y="210" width="50" height="10" rx="4" fill="#f42a41" opacity=".8"><animate attributeName="height" from="0" to="10" dur=".8s" fill="freeze"/><animate attributeName="y" from="220" to="210" dur=".8s" fill="freeze"/></rect><text x="135" y="245" text-anchor="middle" class="bar-label">BD</text><text x="135" y="205" text-anchor="middle" class="bar-value">$1.7B</text></g><g class="bar-group"><rect x="175" y="130" width="50" height="90" rx="4" fill="#f2a900" opacity=".8"><animate attributeName="height" from="0" to="90" dur=".8s" fill="freeze"/><animate attributeName="y" from="220" to="130" dur=".8s" fill="freeze"/></rect><text x="200" y="245" text-anchor="middle" class="bar-label">India</text><text x="200" y="125" text-anchor="middle" class="bar-value">$16B</text></g><g class="bar-group"><rect x="240" y="20" width="50" height="200" rx="4" fill="#006a4e" opacity=".8"><animate attributeName="height" from="0" to="200" dur=".8s" fill="freeze"/><animate attributeName="y" from="220" to="20" dur=".8s" fill="freeze"/></rect><text x="265" y="245" text-anchor="middle" class="bar-label">Vietnam</text><text x="265" y="15" text-anchor="middle" class="bar-value">$36B</text></g><g class="bar-group"><rect x="305" y="160" width="50" height="60" rx="4" fill="#818cf8" opacity=".8"><animate attributeName="height" from="0" to="60" dur=".8s" fill="freeze"/><animate attributeName="y" from="220" to="160" dur=".8s" fill="freeze"/></rect><text x="330" y="245" text-anchor="middle" class="bar-label">Thailand</text><text x="330" y="155" text-anchor="middle" class="bar-value">$10B</text></g><g class="bar-group"><rect x="370" y="170" width="50" height="50" rx="4" fill="#c084fc" opacity=".8"><animate attributeName="height" from="0" to="50" dur=".8s" fill="freeze"/><animate attributeName="y" from="220" to="170" dur=".8s" fill="freeze"/></rect><text x="395" y="245" text-anchor="middle" class="bar-label">BD 2035</text><text x="395" y="165" text-anchor="middle" class="bar-value">$8-10B</text></g></svg>
+<div class="chart-legend"><div class="chart-legend-item"><div class="chart-legend-dot" style="background:#f42a41"></div>Current</div><div class="chart-legend-item"><div class="chart-legend-dot" style="background:#c084fc"></div>2035 Target</div></div></div>
+<div class="chart-card scroll-rotate-in">
+<h3>Export Diversification 2025 vs 2035</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:center">
+<svg viewBox="0 0 200 200"><text x="100" y="95" text-anchor="middle" class="donut-center-text" font-size="14" font-weight="800">2025</text><text x="100" y="115" text-anchor="middle" class="donut-center-text" font-size="9" opacity=".6">Current</text><circle cx="100" cy="100" r="70" fill="none" stroke="#006a4e" stroke-width="24" stroke-dasharray="352 440" stroke-dashoffset="-110" opacity=".9"><animate attributeName="stroke-dasharray" from="0 440" to="352 440" dur="1.2s" fill="freeze"/></circle><circle cx="100" cy="100" r="70" fill="none" stroke="#818cf8" stroke-width="24" stroke-dasharray="13 440" stroke-dashoffset="-462"><animate attributeName="stroke-dasharray" from="0 440" to="13 440" dur="1.2s" fill="freeze"/></circle><circle cx="100" cy="100" r="70" fill="none" stroke="#94a3b8" stroke-width="24" stroke-dasharray="75 440" stroke-dashoffset="-475" opacity=".5"><animate attributeName="stroke-dasharray" from="0 440" to="75 440" dur="1.2s" fill="freeze"/></circle></svg>
+<svg viewBox="0 0 200 200"><text x="100" y="95" text-anchor="middle" class="donut-center-text" font-size="14" font-weight="800">2035</text><text x="100" y="115" text-anchor="middle" class="donut-center-text" font-size="9" opacity=".6">Target</text><circle cx="100" cy="100" r="70" fill="none" stroke="#006a4e" stroke-width="24" stroke-dasharray="198 440" stroke-dashoffset="-110" opacity=".9"><animate attributeName="stroke-dasharray" from="0 440" to="198 440" dur="1.2s" fill="freeze"/></circle><circle cx="100" cy="100" r="70" fill="none" stroke="#818cf8" stroke-width="24" stroke-dasharray="66 440" stroke-dashoffset="-308"><animate attributeName="stroke-dasharray" from="0 440" to="66 440" dur="1.2s" fill="freeze"/></circle><circle cx="100" cy="100" r="70" fill="none" stroke="#f2a900" stroke-width="24" stroke-dasharray="22 440" stroke-dashoffset="-374"><animate attributeName="stroke-dasharray" from="0 440" to="22 440" dur="1.2s" fill="freeze"/></circle><circle cx="100" cy="100" r="70" fill="none" stroke="#00d4a0" stroke-width="24" stroke-dasharray="154 440" stroke-dashoffset="-396" opacity=".7"><animate attributeName="stroke-dasharray" from="0 440" to="154 440" dur="1.2s" fill="freeze"/></circle></svg>
+</div><div class="chart-legend" style="justify-content:center"><div class="chart-legend-item"><div class="chart-legend-dot" style="background:#006a4e"></div>Garments</div><div class="chart-legend-item"><div class="chart-legend-dot" style="background:#818cf8"></div>IT/BPO</div><div class="chart-legend-item"><div class="chart-legend-dot" style="background:#f2a900"></div>Pharma</div><div class="chart-legend-item"><div class="chart-legend-dot" style="background:#00d4a0"></div>Other</div></div></div>
+<div class="chart-card scroll-rotate-in">
+<h3>Tax-to-GDP &mdash; Bangladesh vs Comparators</h3>
+<svg viewBox="0 0 460 260"><line x1="60" y1="20" x2="60" y2="220" class="chart-axis"/><line x1="60" y1="220" x2="440" y2="220" class="chart-axis"/><g class="bar-group"><rect x="60" y="30" width="52" height="28" rx="4" fill="#f42a41" opacity=".8"><animate attributeName="width" from="0" to="52" dur="1s" fill="freeze"/></rect><text x="55" y="49" text-anchor="end" class="bar-label">BD Now</text><text x="118" y="49" class="bar-value">6.7%</text></g><g class="bar-group"><rect x="60" y="68" width="93" height="28" rx="4" fill="#c084fc" opacity=".8"><animate attributeName="width" from="0" to="93" dur="1s" fill="freeze"/></rect><text x="55" y="87" text-anchor="end" class="bar-label">BD 2035</text><text x="160" y="87" class="bar-value">12%</text></g><g class="bar-group"><rect x="60" y="106" width="117" height="28" rx="4" fill="#f2a900" opacity=".7"><animate attributeName="width" from="0" to="117" dur="1s" fill="freeze"/></rect><text x="55" y="125" text-anchor="end" class="bar-label">IMF Min</text><text x="183" y="125" class="bar-value">15%</text></g><g class="bar-group"><rect x="60" y="144" width="132" height="28" rx="4" fill="#006a4e" opacity=".8"><animate attributeName="width" from="0" to="132" dur="1s" fill="freeze"/></rect><text x="55" y="163" text-anchor="end" class="bar-label">Nepal</text><text x="198" y="163" class="bar-value">17%</text></g><g class="bar-group"><rect x="60" y="182" width="155" height="28" rx="4" fill="#00a67e" opacity=".8"><animate attributeName="width" from="0" to="155" dur="1s" fill="freeze"/></rect><text x="55" y="201" text-anchor="end" class="bar-label">Vietnam</text><text x="222" y="201" class="bar-value">20%</text></g></svg></div>
+</div></div></section>
+
+<!-- Bottlenecks -->
+<section class="bottlenecks" id="bottlenecks"><div class="container">
+<div class="section-label scroll-fade-up">Critical Challenges</div>
+<div class="section-title scroll-zoom">Eight Bottlenecks That Must Be Broken</div>
+<div class="section-desc scroll-fade-up">Interconnected constraints forming a reinforcing web.</div>
+<div class="bottleneck-grid stagger-children">
+<div class="bottleneck-card scroll-fade-up tilt-card"><div class="bottleneck-num">01</div><h3>Governance Deficit</h3><p>CPI 23/100. $15&ndash;20B lost to illicit flows. 1,442-day contract enforcement.</p><div class="bottleneck-stat">&#9888; 23/100 CPI</div></div>
+<div class="bottleneck-card scroll-fade-up tilt-card"><div class="bottleneck-num">02</div><h3>Energy Crisis</h3><p>Gas depleting 7&ndash;10 yrs. 600 kWh/capita (1/10th developed). 98% fossil.</p><div class="bottleneck-stat">&#9888; 7-10 Yrs Gas</div></div>
+<div class="bottleneck-card scroll-fade-up tilt-card"><div class="bottleneck-num">03</div><h3>Climate Vulnerability</h3><p>2/3 below 5m. 17% submerged by 2050, 20M displaced. ~9% GDP air pollution cost.</p><div class="bottleneck-stat">&#9888; 20M Displaced</div></div>
+<div class="bottleneck-card scroll-fade-up tilt-card"><div class="bottleneck-num">04</div><h3>Human Capital Leak</h3><p>40% grad unemployment. 14% technical grads. 200K+ skilled emigrate/yr.</p><div class="bottleneck-stat">&#9888; 40% Unemployed</div></div>
+<div class="bottleneck-card scroll-fade-up tilt-card"><div class="bottleneck-num">05</div><h3>Narrow Tax Base</h3><p>6.7% tax/GDP (half IMF 15% min). 3.8M of 10M taxpayers registered.</p><div class="bottleneck-stat">&#9888; 6.7% Tax/GDP</div></div>
+<div class="bottleneck-card scroll-fade-up tilt-card"><div class="bottleneck-num">06</div><h3>Low FDI</h3><p>0.37% GDP vs Vietnam 5%. Vietnam $36B; Bangladesh $1.7B &mdash; 21:1 gap.</p><div class="bottleneck-stat">&#9888; 21:1 Gap</div></div>
+<div class="bottleneck-card scroll-fade-up tilt-card"><div class="bottleneck-num">07</div><h3>Transport</h3><p>Dhaka-Chittagong: $2M/day lost. Chittagong: 4-day ship stays, 92% sea trade.</p><div class="bottleneck-stat">&#9888; $2M/Day</div></div>
+<div class="bottleneck-card scroll-fade-up tilt-card"><div class="bottleneck-num">08</div><h3>Digital Divide</h3><p>44.5% internet despite universal mobile. ICT below LMI average.</p><div class="bottleneck-stat">&#9888; 44.5%</div></div>
+</div></div></section>
+
+<!-- Comparators -->
+<section class="comparators" id="comparators"><div class="container">
+<div class="section-label scroll-fade-up">Proven Playbooks</div>
+<div class="section-title scroll-zoom">What Successful Transformers Did</div>
+<div class="section-desc scroll-fade-up">Six nations with consistent strategies despite different contexts.</div>
+<div class="comparator-cards stagger-children">
+<div class="comp-card scroll-fade-up tilt-card"><div class="comp-card-header"><div class="comp-flag">&#127483;&#127475;</div><h3>Vietnam <span>Closest Comparator</span></h3></div><p>Doi Moi: ag liberalization, FDI zones, 17+ FTAs. FDI 65% GDP. Samsung = 20% exports.</p><div class="comp-lesson">FDI-driven diversification is the fastest path from garment dependency.</div></div>
+<div class="comp-card scroll-fade-up tilt-card"><div class="comp-card-header"><div class="comp-flag">&#127472;&#127479;</div><h3>South Korea <span>Industrial Upgrading</span></h3></div><p>$72/capita (1961) to developed. Planning Board, directed credit, export targets, tech education.</p><div class="comp-lesson">Powerful planning institution with measurable targets.</div></div>
+<div class="comp-card scroll-fade-up tilt-card"><div class="comp-card-header"><div class="comp-flag">&#127480;&#127468;</div><h3>Singapore <span>Zero-Tolerance</span></h3></div><p>CPIB anti-corruption, EDB investment agency, 40% budget to education &amp; healthcare.</p><div class="comp-lesson">Anti-corruption + investment agency + human capital.</div></div>
+<div class="comp-card scroll-fade-up tilt-card"><div class="comp-card-header"><div class="comp-flag">&#127479;&#127484;</div><h3>Rwanda <span>Digital Governance</span></h3></div><p>Post-genocide ($250/capita) to Irembo (200+ services, 9M subscribers). Poverty 78%&rarr;38%.</p><div class="comp-lesson">Even poor countries can digitize governance.</div></div>
+<div class="comp-card scroll-fade-up tilt-card"><div class="comp-card-header"><div class="comp-flag">&#127464;&#127475;</div><h3>China <span>SEZ Model</span></h3></div><p>Shenzhen 2.5km&sup2; experiment &rarr; SEZs = 22% GDP, 45% FDI, 60% exports.</p><div class="comp-lesson">Few excellent zones beats 100 underperforming ones.</div></div>
+<div class="comp-card scroll-fade-up tilt-card"><div class="comp-card-header"><div class="comp-flag">&#127462;&#127466;</div><h3>UAE <span>Vision-Driven</span></h3></div><p>Diversified from oil through zones, infrastructure, global hub positioning.</p><div class="comp-lesson">Strategic positioning attracts global capital.</div></div>
+</div></div></section>
+
+<!-- Pillars -->
+<section class="pillars" id="pillars"><div class="container">
+<div class="section-label scroll-fade-up">The Blueprint</div>
+<div class="section-title scroll-zoom">Eight Strategic Pillars</div>
+<div class="section-desc scroll-fade-up">Interconnected strategy where each pillar reinforces the others.</div>
+<div class="pillar-tabs scroll-fade-up" id="pillarTabs">
+<button class="pillar-tab active" data-pillar="0">1. Diversification</button><button class="pillar-tab" data-pillar="1">2. Governance</button><button class="pillar-tab" data-pillar="2">3. Human Capital</button><button class="pillar-tab" data-pillar="3">4. Infrastructure</button><button class="pillar-tab" data-pillar="4">5. Investment</button><button class="pillar-tab" data-pillar="5">6. Climate</button><button class="pillar-tab" data-pillar="6">7. Defense</button><button class="pillar-tab" data-pillar="7">8. Diplomacy</button>
+</div>
+<div class="pillar-content active" data-pillar="0"><div class="pillar-header"><div class="pillar-icon">&#128200;</div><div><h3>Economic Diversification</h3><p>Garment share: 80% &rarr; &lt;50% by 2035</p></div></div><div class="pillar-body"><div class="pillar-text"><p><strong>IT/BPO</strong> $12&ndash;25/hr (20&ndash;30% cheaper than India). Target: $7B by 2035.</p><p><strong>Pharma</strong> 213 companies. Must transition pre-TRIPS. Target: $2B by 2030.</p><p><strong>Shipbuilding</strong> 40+ yards. Target: $1&ndash;2B/yr.</p><p><strong>Blue/Agri</strong> 710km coast, 118K km&sup2; EEZ. Target: $5B agri-food.</p></div><div class="pillar-targets"><h4>Targets</h4><div class="target-item"><div class="target-check">&#10003;</div><span>IT: $725M &rarr; $7B</span></div><div class="target-item"><div class="target-check">&#10003;</div><span>Pharma: $213M &rarr; $2B</span></div><div class="target-item"><div class="target-check">&#10003;</div><span>Shipbuilding: $1&ndash;2B/yr</span></div><div class="target-item"><div class="target-check">&#10003;</div><span>Garments: &lt;50%</span></div><div class="target-item"><div class="target-check">&#10003;</div><span>10&ndash;15 Fortune 500 centers</span></div></div></div></div>
+<div class="pillar-content" data-pillar="1"><div class="pillar-header"><div class="pillar-icon">&#9878;</div><div><h3>Governance Revolution</h3><p>CPI: 23 &rarr; 40+ by 2035</p></div></div><div class="pillar-body"><div class="pillar-text"><p><strong>Anti-Corruption</strong> Singapore CPIB model. Constitutional autonomy.</p><p><strong>Pay Reform</strong> Double senior salaries + asset declarations + lifestyle audits.</p><p><strong>Digital Govt</strong> Zero face-to-face by 2030. 9,394 digital centers.</p></div><div class="pillar-targets"><h4>Targets</h4><div class="target-item"><div class="target-check">&#10003;</div><span>CPI: 23 &rarr; 40+</span></div><div class="target-item"><div class="target-check">&#10003;</div><span>Zero face-to-face 2030</span></div><div class="target-item"><div class="target-check">&#10003;</div><span>Enforcement: 1,442 &rarr; 500 days</span></div></div></div></div>
+<div class="pillar-content" data-pillar="2"><div class="pillar-header"><div class="pillar-icon">&#127891;</div><div><h3>Human Capital</h3><p>50&ndash;55% under 30 &mdash; the dividend</p></div></div><div class="pillar-body"><div class="pillar-text"><p><strong>Vocational</strong> 500 polytechnics. 2M trained workers/yr by 2030.</p><p><strong>STEM</strong> CS grads: 25K &rarr; 75K. 10 excellence centers. 500 diaspora academics.</p><p><strong>English/Digital</strong> 50M adults digitally literate.</p></div><div class="pillar-targets"><h4>Targets</h4><div class="target-item"><div class="target-check">&#10003;</div><span>500 polytechnics</span></div><div class="target-item"><div class="target-check">&#10003;</div><span>CS: 25K &rarr; 75K/yr</span></div><div class="target-item"><div class="target-check">&#10003;</div><span>50M digitally literate</span></div></div></div></div>
+<div class="pillar-content" data-pillar="3"><div class="pillar-header"><div class="pillar-icon">&#127959;</div><div><h3>Infrastructure</h3><p>Energy, transport, ports, digital</p></div></div><div class="pillar-body"><div class="pillar-text"><p><strong>Energy</strong> Rooppur 2,400MW (2027), 10GW solar (2032), offshore wind, LNG.</p><p><strong>Corridor</strong> Dhaka-Chittagong freight rail + expressway. JICA BIG-B.</p><p><strong>Ports</strong> Matarbari + Payra + transshipment hub.</p><p><strong>Digital</strong> 5G, fiber 64 districts, submarine cables, Tier-IV data centers.</p></div><div class="pillar-targets"><h4>Targets</h4><div class="target-item"><div class="target-check">&#10003;</div><span>600 &rarr; 1,200 kWh/capita</span></div><div class="target-item"><div class="target-check">&#10003;</div><span>10GW solar by 2032</span></div><div class="target-item"><div class="target-check">&#10003;</div><span>20% renewable mix</span></div></div></div></div>
+<div class="pillar-content" data-pillar="4"><div class="pillar-header"><div class="pillar-icon">&#128176;</div><div><h3>Foreign Investment</h3><p>$1.7B &rarr; $8&ndash;10B annually</p></div></div><div class="pillar-body"><div class="pillar-text"><p><strong>SEZs</strong> 3&ndash;5 world-class with 24/7 power, single-window.</p><p><strong>Agency</strong> Cabinet-level (Singapore EDB). Binding incentives.</p><p><strong>FTAs</strong> EU, RCEP, Japan, Korea, UK. Tariffs 12.5% &rarr; &lt;7%.</p></div><div class="pillar-targets"><h4>Targets</h4><div class="target-item"><div class="target-check">&#10003;</div><span>FDI: $1.7B &rarr; $8&ndash;10B</span></div><div class="target-item"><div class="target-check">&#10003;</div><span>3&ndash;5 world-class SEZs</span></div><div class="target-item"><div class="target-check">&#10003;</div><span>Tariffs: &lt;7%</span></div></div></div></div>
+<div class="pillar-content" data-pillar="5"><div class="pillar-header"><div class="pillar-icon">&#127758;</div><div><h3>Climate Resilience</h3><p>0.3% emissions, top-tier impacts</p></div></div><div class="pillar-body"><div class="pillar-text"><p><strong>Defensive</strong> Delta Plan 2100. Embankments for 80M+.</p><p><strong>Offensive</strong> $3&ndash;5B/yr climate finance. BCDP $2B+.</p><p><strong>Renewables</strong> 10GW solar (2032). Green hydrogen (2030s).</p></div><div class="pillar-targets"><h4>Targets</h4><div class="target-item"><div class="target-check">&#10003;</div><span>$3&ndash;5B climate finance/yr</span></div><div class="target-item"><div class="target-check">&#10003;</div><span>10GW solar by 2032</span></div><div class="target-item"><div class="target-check">&#10003;</div><span>80M+ protected</span></div></div></div></div>
+<div class="pillar-content" data-pillar="6"><div class="pillar-header"><div class="pillar-icon">&#128737;</div><div><h3>Defense</h3><p>Asymmetric capabilities on a budget</p></div></div><div class="pillar-body"><div class="pillar-text"><p>1.0% GDP &rarr; 1.3&ndash;1.5% by 2030 ($7&ndash;8B). Maritime, cyber, drones.</p><p>Funded by expanded tax base, not redirected from development.</p></div><div class="pillar-targets"><h4>Targets</h4><div class="target-item"><div class="target-check">&#10003;</div><span>1.3&ndash;1.5% GDP by 2030</span></div><div class="target-item"><div class="target-check">&#10003;</div><span>Cyber command center</span></div></div></div></div>
+<div class="pillar-content" data-pillar="7"><div class="pillar-header"><div class="pillar-icon">&#127760;</div><div><h3>Diplomacy</h3><p>Multi-alignment between giants</p></div></div><div class="pillar-body"><div class="pillar-text"><p><strong>India</strong> CEPA, Teesta. <strong>China</strong> BRI $10B + autonomy. <strong>Japan</strong> JICA/BIG-B.</p><p><strong>ASEAN</strong> RCEP. <strong>West</strong> EU post-LDC, US treaty. 13M diaspora.</p></div><div class="pillar-targets"><h4>Targets</h4><div class="target-item"><div class="target-check">&#10003;</div><span>RCEP accession</span></div><div class="target-item"><div class="target-check">&#10003;</div><span>EU post-LDC deal</span></div><div class="target-item"><div class="target-check">&#10003;</div><span>India CEPA</span></div></div></div></div>
+</div></section>
+
+<!-- Tech -->
+<section class="technology" id="technology"><div class="container">
+<div class="section-label scroll-fade-up">Leapfrogging</div>
+<div class="section-title scroll-zoom">Technology Accelerator</div>
+<div class="section-desc scroll-fade-up">239M MFS accounts processing 50% GDP &mdash; a foundation most nations lack.</div>
+<div class="tech-grid stagger-children">
+<div class="tech-card scroll-fade-up tilt-card"><div class="tech-icon">&#129302;</div><h3>AI Public Services</h3><p>Bangla NLP bots, CV for land records, disaster analytics. 300+ services, 9,394 centers.</p></div>
+<div class="tech-card scroll-fade-up tilt-card"><div class="tech-icon">&#128179;</div><h3>Fintech Inclusion</h3><p>Nano-credit, AI scoring for 60M unbanked. Could create 3M jobs.</p></div>
+<div class="tech-card scroll-fade-up tilt-card"><div class="tech-icon">&#9881;</div><h3>Productive AI</h3><p>Garment forecasting (76% gains). Precision farming with drones.</p></div>
+<div class="tech-card scroll-fade-up tilt-card"><div class="tech-icon">&#128187;</div><h3>Niche IT</h3><p>Fintech, RMG tech, Bangla NLP (300M speakers), Islamic fintech. $12&ndash;25/hr.</p></div>
+</div></div></section>
+
+<!-- Finance -->
+<section class="financing" id="financing"><div class="container">
+<div class="section-label scroll-fade-up">Funding</div>
+<div class="section-title scroll-zoom">Financing the Transformation</div>
+<div class="section-desc scroll-fade-up">$40&ndash;60B annually through six channels.</div>
+<div class="finance-channels stagger-children">
+<div class="finance-card scroll-fade-up tilt-card"><div class="finance-amount">$23B+</div><h3>Domestic Revenue</h3><p>Tax-to-GDP 6.7%&rarr;12%. Digitize, cut $30B+ exemptions, 15M taxpayers.</p></div>
+<div class="finance-card scroll-fade-up tilt-card"><div class="finance-amount">$5&ndash;8B</div><h3>FDI</h3><p>SEZ + agency + FTA reforms by 2030&ndash;32.</p></div>
+<div class="finance-card scroll-fade-up tilt-card"><div class="finance-amount">$5&ndash;8B</div><h3>Multilateral</h3><p>IMF $5.5B, WB $46.7B, ADB $2.57B, AIIB $2.8B, JICA $2.05B.</p></div>
+<div class="finance-card scroll-fade-up tilt-card"><div class="finance-amount">$3&ndash;5B</div><h3>Remittances</h3><p>$30B+ annual. Diaspora bonds, securities, 13M diaspora.</p></div>
+<div class="finance-card scroll-fade-up tilt-card"><div class="finance-amount">$3&ndash;5B</div><h3>Climate</h3><p>GCF, green bonds ($172B IFC potential), BCDP.</p></div>
+<div class="finance-card scroll-fade-up tilt-card"><div class="finance-amount">$3&ndash;5B</div><h3>PPPs</h3><p>41 projects ($2.93B). Scale to transport, ports, energy.</p></div>
+</div></div></section>
+
+<!-- Timeline -->
+<section class="timeline-section" id="timeline"><div class="container">
+<div class="section-label scroll-fade-up">Roadmap</div>
+<div class="section-title scroll-zoom">A Realistic Timeline</div>
+<div class="section-desc scroll-fade-up">Three phases to upper-middle-income breakthrough.</div>
+<div class="timeline">
+<div class="timeline-item"><div class="tl-content scroll-slide-right"><div class="tl-phase">Phase 1</div><h3>2026&ndash;2027</h3><p>Anti-corruption commission, 3 SEZs, EU/RCEP talks, Rooppur Unit 1, tax reform.</p><div class="tl-targets"><span class="tl-tag">Growth 5&ndash;6%</span><span class="tl-tag">FDI $3B</span><span class="tl-tag">Tax 8%</span></div></div><div class="timeline-dot"></div><div class="tl-spacer"></div></div>
+<div class="timeline-item"><div class="tl-spacer"></div><div class="timeline-dot"></div><div class="tl-content scroll-slide-left"><div class="tl-phase">Phase 2</div><h3>2028&ndash;2030</h3><p>Matarbari port, 5GW solar, 5G, IT $3&ndash;4B, 500 polytechnics, CPI 35+.</p><div class="tl-targets"><span class="tl-tag">GDP $550&ndash;600B</span><span class="tl-tag">Growth 7&ndash;8%</span><span class="tl-tag">FDI $5B+</span></div></div></div>
+<div class="timeline-item"><div class="tl-content scroll-slide-right"><div class="tl-phase">Phase 3</div><h3>2031&ndash;2035</h3><p>$700&ndash;800B GDP, $4,500+ per capita, IT $7&ndash;10B, tax 12&ndash;14%, HDI top 100.</p><div class="tl-targets"><span class="tl-tag">GDP $750&ndash;800B</span><span class="tl-tag">$4,500+/cap</span><span class="tl-tag">HDI Top 100</span></div></div><div class="timeline-dot"></div><div class="tl-spacer"></div></div>
+</div></div></section>
+
+<!-- Risks -->
+<section class="risks" id="risks"><div class="container">
+<div class="section-label scroll-fade-up">Risk Assessment</div>
+<div class="section-title scroll-zoom">What Could Derail This Plan</div>
+<div class="section-desc scroll-fade-up">Six risks with mitigation strategies.</div>
+<div class="risk-grid stagger-children">
+<div class="risk-card scroll-fade-up tilt-card"><h3><span class="risk-icon">&#9888;</span> Political Instability</h3><p>No election in 15 years.</p><div class="risk-mitigation"><strong>Mitigation:</strong> Constitutional amendments. Visible improvements.</div></div>
+<div class="risk-card scroll-fade-up tilt-card"><h3><span class="risk-icon">&#9888;</span> Trade Shocks</h3><p>US tariffs (20%).</p><div class="risk-mitigation"><strong>Mitigation:</strong> Diversification 80%&rarr;50%. Multi-partner FTAs.</div></div>
+<div class="risk-card scroll-fade-up tilt-card"><h3><span class="risk-icon">&#9888;</span> Climate</h3><p>Cat-5 cyclone = $50B+ damage.</p><div class="risk-mitigation"><strong>Mitigation:</strong> Delta Plan 2100. Catastrophe bonds.</div></div>
+<div class="risk-card scroll-fade-up tilt-card"><h3><span class="risk-icon">&#9888;</span> Energy Failure</h3><p>Rooppur delay + gas depletion.</p><div class="risk-mitigation"><strong>Mitigation:</strong> Fuel diversity. LNG contracts.</div></div>
+<div class="risk-card scroll-fade-up tilt-card"><h3><span class="risk-icon">&#9888;</span> Brain Drain</h3><p>200K+/yr emigrate. 55% youth want to leave.</p><div class="risk-mitigation"><strong>Mitigation:</strong> Golden retention. Diaspora pathways.</div></div>
+<div class="risk-card scroll-fade-up tilt-card"><h3><span class="risk-icon">&#9888;</span> Debt</h3><p>$80B external. IMF moderate risk.</p><div class="risk-mitigation"><strong>Mitigation:</strong> Concessional finance. High-return only.</div></div>
+</div></div></section>
+
+<!-- Conclusion -->
+<section class="conclusion" id="conclusion"><div class="blob blob-3"></div><div class="container">
+<div class="section-label scroll-fade-up" style="justify-content:center">The Window Is Now</div>
+<div class="conclusion-quote word-reveal scroll-zoom"><span class="word">Bangladesh</span> <span class="word">has</span> <span class="word">perhaps</span> <span class="word">a</span> <span class="word">five-year</span> <span class="word">window</span> <span class="word">to</span> <span class="word">determine</span> <span class="word">its</span> <span class="word">trajectory.</span></div>
+<p class="scroll-fade-up">South Korea was poorer. Singapore was smaller. Rwanda was more devastated. Vietnam was more isolated. What they shared was discipline.</p>
+<div class="target-grid-final stagger-children">
+<div class="final-target scroll-fade-up"><div class="ft-val">$750&ndash;800B</div><div class="ft-label">GDP 2035</div></div>
+<div class="final-target scroll-fade-up"><div class="ft-val">$4,500+</div><div class="ft-label">Per Capita</div></div>
+<div class="final-target scroll-fade-up"><div class="ft-val">&lt;50%</div><div class="ft-label">Garment Share</div></div>
+<div class="final-target scroll-fade-up"><div class="ft-val">$7B+</div><div class="ft-label">IT Exports</div></div>
+<div class="final-target scroll-fade-up"><div class="ft-val">12%+</div><div class="ft-label">Tax/GDP</div></div>
+<div class="final-target scroll-fade-up"><div class="ft-val">40+</div><div class="ft-label">CPI Score</div></div>
+<div class="final-target scroll-fade-up"><div class="ft-val">Top 100</div><div class="ft-label">HDI</div></div>
+<div class="final-target scroll-fade-up"><div class="ft-val">$8&ndash;10B</div><div class="ft-label">Annual FDI</div></div>
+<div class="final-target scroll-fade-up"><div class="ft-val">1,200+</div><div class="ft-label">kWh/Capita</div></div>
+</div></div></section>
+
+<footer><p>Bangladesh 2035 &mdash; The task is enormous. But so is the opportunity.</p></footer>
+
+<script>
+(function(){
+'use strict';
+
+// Loading screen
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hidden')},2200)});
+
+// Custom cursor
+var cursor=document.getElementById('cursor'),dot=document.getElementById('cursorDot'),mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+(function raf(){cx+=(mx-cx)*.15;cy+=(my-cy)*.15;cursor.style.left=cx+'px';cursor.style.top=cy+'px';requestAnimationFrame(raf)})();
+document.querySelectorAll('a,button,.pillar-tab,.stat-card,.indicator,.bottleneck-card,.comp-card,.tech-card,.finance-card,.risk-card,.final-target,.search-result-item,.map-stat').forEach(function(el){
+el.addEventListener('mouseenter',function(){cursor.classList.add('hover')});
+el.addEventListener('mouseleave',function(){cursor.classList.remove('hover')});
+});
+
+// 3D Globe with Three.js
+(function(){
+var container=document.getElementById('globe-container');
+if(!container||!window.THREE||window.innerWidth<900)return;
+var scene=new THREE.Scene();
+var camera=new THREE.PerspectiveCamera(45,1,.1,1000);
+camera.position.z=2.8;
+var renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
+renderer.setSize(600,600);renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+container.appendChild(renderer.domElement);
+// Wireframe globe
+var geo=new THREE.SphereGeometry(1,32,32);
+var mat=new THREE.MeshBasicMaterial({color:0x006a4e,wireframe:true,transparent:true,opacity:.3});
+var globe=new THREE.Mesh(geo,mat);scene.add(globe);
+// Second wireframe ring
+var ring=new THREE.RingGeometry(1.3,1.35,64);
+var ringMat=new THREE.MeshBasicMaterial({color:0x00a67e,transparent:true,opacity:.15,side:THREE.DoubleSide});
+var ringMesh=new THREE.Mesh(ring,ringMat);ringMesh.rotation.x=Math.PI/3;scene.add(ringMesh);
+// Bangladesh marker (approx lat 23.7, lon 90.4)
+var markerGeo=new THREE.SphereGeometry(.04,16,16);
+var markerMat=new THREE.MeshBasicMaterial({color:0xf2a900});
+var marker=new THREE.Mesh(markerGeo,markerMat);
+var lat=23.7*Math.PI/180,lon=(-90.4+90)*Math.PI/180;
+marker.position.set(Math.cos(lat)*Math.cos(lon),Math.sin(lat),Math.cos(lat)*Math.sin(lon));
+globe.add(marker);
+// Glow
+var glowGeo=new THREE.SphereGeometry(.08,16,16);
+var glowMat=new THREE.MeshBasicMaterial({color:0xf2a900,transparent:true,opacity:.3});
+var glow=new THREE.Mesh(glowGeo,glowMat);
+glow.position.copy(marker.position);globe.add(glow);
+// Dots on globe
+for(var i=0;i<200;i++){
+var dg=new THREE.SphereGeometry(.008,4,4);
+var dm=new THREE.MeshBasicMaterial({color:0x00875f,transparent:true,opacity:.4});
+var d=new THREE.Mesh(dg,dm);
+var phi=Math.acos(2*Math.random()-1);
+var theta=2*Math.PI*Math.random();
+d.position.set(Math.sin(phi)*Math.cos(theta),Math.sin(phi)*Math.sin(theta),Math.cos(phi));
+globe.add(d);
+}
+var mouseX=0;
+document.addEventListener('mousemove',function(e){mouseX=(e.clientX/window.innerWidth-.5)*2});
+(function animate(){
+requestAnimationFrame(animate);
+globe.rotation.y+=.003;
+globe.rotation.y+=mouseX*.002;
+ringMesh.rotation.z+=.002;
+glow.scale.set(1+Math.sin(Date.now()*.003)*.5,1+Math.sin(Date.now()*.003)*.5,1+Math.sin(Date.now()*.003)*.5);
+renderer.render(scene,camera);
+})();
+})();
+
+// Progress bar + nav + back to top
+var pbar=document.getElementById('progressBar'),nav=document.getElementById('navbar'),btt=document.getElementById('backToTop');
+function onScroll(){
+var h=document.documentElement;
+pbar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';
+nav.classList.toggle('scrolled',window.scrollY>50);
+btt.classList.toggle('visible',window.scrollY>600);
+var cur='';var secs=document.querySelectorAll('section[id]');
+for(var i=0;i<secs.length;i++){if(window.scrollY>=secs[i].offsetTop-100)cur=secs[i].id}
+var ls=document.querySelectorAll('.nav-links a');
+for(var j=0;j<ls.length;j++)ls[j].classList.toggle('active',ls[j].getAttribute('href')==='#'+cur);
+}
+window.addEventListener('scroll',onScroll);
+btt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+// Theme
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);document.getElementById('themeIcon').textContent=t==='dark'?'\u2604':'\u263E';try{localStorage.setItem('bd2035-theme',t)}catch(e){}}
+try{var s=localStorage.getItem('bd2035-theme');if(s)setTheme(s)}catch(e){}
+document.getElementById('themeToggle').addEventListener('click',function(){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')});
+
+// Counters
+var counterDone=false;
+function animateCounters(){var els=document.querySelectorAll('.stat-number[data-target]');for(var i=0;i<els.length;i++){(function(el){var tgt=+el.dataset.target,sfx=el.dataset.suffix||'',pfx=el.dataset.prefix||'',cur=0,inc=tgt/60;var t=setInterval(function(){cur+=inc;if(cur>=tgt){cur=tgt;clearInterval(t)}el.textContent=pfx+Math.round(cur)+sfx},25)})(els[i])}}
+
+// Scroll animations (zoom, slide, fade, rotate, word reveal)
+var scrollObs=new IntersectionObserver(function(entries){for(var i=0;i<entries.length;i++){if(entries[i].isIntersecting){
+entries[i].target.classList.add('visible');
+var bars=entries[i].target.querySelectorAll('.indicator-fill[data-width]');
+for(var j=0;j<bars.length;j++){(function(b){setTimeout(function(){b.style.width=b.dataset.width+'%'},300)})(bars[j])}
+}}},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.scroll-zoom,.scroll-slide-left,.scroll-slide-right,.scroll-fade-up,.scroll-rotate-in,.word-reveal').forEach(function(el){scrollObs.observe(el)});
+
+var heroObs=new IntersectionObserver(function(e){if(e[0].isIntersecting&&!counterDone){counterDone=true;animateCounters();
+// Trigger word reveal in hero
+var wr=document.querySelector('.hero .word-reveal');if(wr)wr.classList.add('visible');
+// Stagger word delays
+var words=document.querySelectorAll('.hero .word-reveal .word');
+for(var i=0;i<words.length;i++){words[i].style.transitionDelay=(i*0.1)+'s'}
+}},{threshold:.3});
+heroObs.observe(document.querySelector('.hero'));
+
+// Word reveal stagger for conclusion
+var conObs=new IntersectionObserver(function(e){if(e[0].isIntersecting){
+var words=e[0].target.querySelectorAll('.word');
+for(var i=0;i<words.length;i++){words[i].style.transitionDelay=(i*0.08)+'s'}
+}},{threshold:.3});
+var conWr=document.querySelector('.conclusion .word-reveal');
+if(conWr)conObs.observe(conWr);
+
+// 3D Tilt cards
+document.querySelectorAll('.tilt-card').forEach(function(card){
+card.addEventListener('mousemove',function(e){
+var r=card.getBoundingClientRect();
+var x=(e.clientX-r.left)/r.width-.5;
+var y=(e.clientY-r.top)/r.height-.5;
+card.style.transform='perspective(600px) rotateY('+x*10+'deg) rotateX('+(-y*10)+'deg) scale(1.02)';
+});
+card.addEventListener('mouseleave',function(){card.style.transform='perspective(600px) rotateY(0) rotateX(0) scale(1)'});
+});
+
+// Pillar tabs
+document.getElementById('pillarTabs').addEventListener('click',function(e){
+var tab=e.target.closest('.pillar-tab');if(!tab)return;var idx=tab.dataset.pillar;
+document.querySelectorAll('.pillar-tab').forEach(function(t){t.classList.remove('active')});
+document.querySelectorAll('.pillar-content').forEach(function(c){c.classList.remove('active')});
+tab.classList.add('active');document.querySelector('.pillar-content[data-pillar="'+idx+'"]').classList.add('active');
+});
+
+// Search
+var searchData=[
+{section:'map',title:'Bangladesh Map',text:'147570 km2 territory 710 km coastline 118813 km2 EEZ 1265 per km2 density 176 million Bay of Bengal Dhaka Chittagong Rajshahi Khulna Sylhet'},
+{section:'economy',title:'Economy Today',text:'$460 billion GDP $2700 per capita 35th economy garment $36 billion 80% exports $32 billion reserves remittances $30.3 billion 6.7% tax'},
+{section:'charts',title:'Charts',text:'GDP projection $460B to $800B FDI comparison Vietnam India export diversification tax-to-GDP ratio'},
+{section:'bottlenecks',title:'Bottlenecks',text:'Governance CPI 23 energy gas climate 20 million displaced human capital brain drain tax FDI Vietnam transport digital divide'},
+{section:'comparators',title:'Comparators',text:'Vietnam Samsung South Korea Singapore CPIB Rwanda Irembo China Shenzhen SEZ UAE'},
+{section:'pillars',title:'8 Pillars',text:'Diversification IT pharma shipbuilding governance anti-corruption human capital polytechnics infrastructure Rooppur solar investment SEZ FTA climate defense diplomacy RCEP'},
+{section:'technology',title:'Technology',text:'239 million MFS bKash AI Bangla NLP fintech 60 million unbanked precision farming IT outsourcing'},
+{section:'financing',title:'Financing',text:'$40-60 billion tax revenue $23 billion FDI multilateral IMF World Bank remittance diaspora climate PPP'},
+{section:'timeline',title:'Timeline',text:'Phase 1 2026-2027 Phase 2 2028-2030 Phase 3 2031-2035 upper middle income'},
+{section:'risks',title:'Risks',text:'Political trade shocks climate catastrophe energy failure brain drain debt distress'},
+{section:'conclusion',title:'2035 Vision',text:'GDP $750-800B per capita $4500 garments IT $7B tax 12% CPI 40 HDI top 100 FDI $8-10B 1200 kWh'}
+];
+var overlay=document.getElementById('searchOverlay'),inp=document.getElementById('searchInput'),res=document.getElementById('searchResults');
+function openSearch(){overlay.classList.add('open');inp.focus()}
+function closeSearch(){overlay.classList.remove('open');inp.value='';while(res.firstChild)res.removeChild(res.firstChild);var e=document.createElement('div');e.className='search-empty';e.textContent='Type to search...';res.appendChild(e)}
+closeSearch();
+document.getElementById('searchToggleBtn').addEventListener('click',openSearch);
+document.getElementById('searchCloseBtn').addEventListener('click',closeSearch);
+overlay.addEventListener('click',function(e){if(e.target===overlay)closeSearch()});
+inp.addEventListener('input',function(){
+var q=this.value.trim().toLowerCase();while(res.firstChild)res.removeChild(res.firstChild);
+if(!q){var e=document.createElement('div');e.className='search-empty';e.textContent='Type to search...';res.appendChild(e);return}
+var m=searchData.filter(function(d){return d.text.toLowerCase().indexOf(q)>=0||d.title.toLowerCase().indexOf(q)>=0});
+if(!m.length){var n=document.createElement('div');n.className='search-empty';n.textContent='No results for "'+q+'"';res.appendChild(n);return}
+m.forEach(function(d){
+var it=document.createElement('div');it.className='search-result-item';
+var h=document.createElement('h4');h.textContent=d.title;it.appendChild(h);
+var idx=d.text.toLowerCase().indexOf(q);
+if(idx>=0){var p=document.createElement('p');var s=Math.max(0,idx-30),e=Math.min(d.text.length,idx+q.length+50);if(s>0)p.appendChild(document.createTextNode('...'));p.appendChild(document.createTextNode(d.text.slice(s,idx)));var mk=document.createElement('span');mk.className='hl';mk.textContent=d.text.slice(idx,idx+q.length);p.appendChild(mk);p.appendChild(document.createTextNode(d.text.slice(idx+q.length,e)));if(e<d.text.length)p.appendChild(document.createTextNode('...'));it.appendChild(p)}
+var sec=d.section;it.addEventListener('click',function(){closeSearch();var el=document.getElementById(sec);if(el)el.scrollIntoView({behavior:'smooth'})});
+res.appendChild(it);
+});
+});
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();openSearch()}if(e.key==='Escape')closeSearch()});
+
+// Mobile nav
+var navLinks=document.getElementById('navLinks');
+document.getElementById('navToggleBtn').addEventListener('click',function(){navLinks.classList.toggle('open')});
+document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){navLinks.classList.remove('open')})});
+
+// Parallax floating objects on scroll
+var floats=document.querySelectorAll('.float-obj');
+window.addEventListener('scroll',function(){
+var st=window.scrollY;
+for(var i=0;i<floats.length;i++){
+var speed=(i+1)*0.02;
+floats[i].style.transform+=' translateY('+(-st*speed)+'px)';
+}
+});
+
+})();
+</script>
+</body>
+</html>
